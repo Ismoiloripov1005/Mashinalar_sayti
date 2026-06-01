@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ismoil Avto</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --bg:#f0f4f8;
+    --card:#ffffff;
+    --text:#0f172a;
+    --muted:#64748b;
+    --accent:#0ea5e9;
+    --accent2:#0284c7;
+    --border:#e2e8f0;
+    --shadow:0 4px 24px rgba(0,0,0,0.08);
+}
+
+body.dark{
+    --bg:#020617;
+    --card:#0f172a;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --accent:#38bdf8;
+    --accent2:#0ea5e9;
+    --border:#1e293b;
+    --shadow:0 4px 24px rgba(0,0,0,0.4);
+}
+
+*{ margin:0; padding:0; box-sizing:border-box; }
+
+body{
+    font-family:'Outfit',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    transition:background .4s, color .4s;
+    overflow-x:hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+    position:fixed;
+    top:0; left:0; right:0;
+    height:72px;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    z-index:999;
+}
+body.dark .navbar{ background:rgba(2,6,23,0.85); }
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:20px;
+    font-weight:700;
+    color:var(--text);
+    text-decoration:none;
+}
+.logo img{
+    width:38px; height:38px;
+    border-radius:10px;
+    object-fit:cover;
+}
+
+.nav-links{
+    display:flex;
+    gap:32px;
+}
+.nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:500;
+    font-size:15px;
+    transition:.2s;
+}
+.nav-links a:hover{ color:var(--accent2); }
+
+.theme-btn{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    font-size:14px;
+    transition:.2s;
+}
+.theme-btn:hover{ opacity:.9; transform:translateY(-1px); }
+
+/* ===== HERO ===== */
+.hero{
+    padding: 140px 5% 80px;
+    text-align:center;
+}
+
+.badge{
+    display:inline-block;
+    background:#dbeafe;
+    color:#0284c7;
+    padding:8px 20px;
+    border-radius:999px;
+    margin-bottom:24px;
+    font-size:13px;
+    font-weight:600;
+    letter-spacing:0.5px;
+}
+body.dark .badge{ background:#082f49; color:#38bdf8; }
+
+.hero h1{
+    font-size:clamp(40px, 7vw, 72px);
+    font-weight:800;
+    line-height:1.1;
+    margin-bottom:20px;
+    letter-spacing:-1px;
+}
+.hero h1 span{ color:var(--accent2); }
+
+.hero p{
+    max-width:600px;
+    margin:auto;
+    line-height:1.8;
+    color:var(--muted);
+    font-size:17px;
+}
+
+.hero-buttons{
+    margin-top:36px;
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 28px;
+    border-radius:14px;
+    text-decoration:none;
+    font-weight:600;
+    font-size:15px;
+    transition:.25s;
+    border:none;
+    cursor:pointer;
+}
+.btn-primary{
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    box-shadow:0 6px 20px rgba(14,165,233,0.35);
+}
+.btn-primary:hover{ transform:translateY(-3px); box-shadow:0 10px 28px rgba(14,165,233,0.4); }
+.btn-outline{
+    border:2px solid var(--border);
+    color:var(--text);
+    background:var(--card);
+}
+.btn-outline:hover{ border-color:var(--accent); color:var(--accent2); transform:translateY(-2px); }
+
+/* ===== STATS BAR ===== */
+.stats-bar{
+    display:flex;
+    justify-content:center;
+    gap:48px;
+    flex-wrap:wrap;
+    padding:40px 5%;
+    background:var(--card);
+    border-top:1px solid var(--border);
+    border-bottom:1px solid var(--border);
+    margin-bottom:60px;
+}
+.stat-item{ text-align:center; }
+.stat-item .num{
+    font-size:32px;
+    font-weight:800;
+    color:var(--accent2);
+    line-height:1;
+    margin-bottom:6px;
+}
+.stat-item .lbl{
+    font-size:13px;
+    color:var(--muted);
+    font-weight:500;
+}
+
+/* ===== SECTION ===== */
+.section{
+    max-width:1200px;
+    margin:auto;
+    padding:0 5% 80px;
+}
+.section-title{
+    font-size:clamp(26px,4vw,38px);
+    font-weight:800;
+    margin-bottom:10px;
+    letter-spacing:-0.5px;
+}
+.section-sub{
+    color:var(--muted);
+    margin-bottom:40px;
+    font-size:16px;
+}
+
+/* ===== CAR GRID ===== */
+.cars-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+}
+
+@media(max-width:960px){ .cars-grid{ grid-template-columns:repeat(2, 1fr); } }
+@media(max-width:580px){ .cars-grid{ grid-template-columns:1fr; } }
+
+/* ===== CAR CARD ===== */
+.car-card{
+    background:var(--card);
+    border-radius:20px;
+    overflow:hidden;
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+    transition:.35s;
+    display:flex;
+    flex-direction:column;
+}
+.car-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 16px 40px rgba(0,0,0,0.14);
+    border-color:var(--accent);
+}
+
+.car-card-img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+    transition:.4s;
+}
+.car-card:hover .car-card-img{ transform:scale(1.04); }
+
+.car-img-wrap{
+    overflow:hidden;
+    position:relative;
+}
+
+.sold-badge{
+    position:absolute;
+    top:12px; right:12px;
+    background:rgba(239,68,68,0.9);
+    color:white;
+    font-size:12px;
+    font-weight:700;
+    padding:5px 12px;
+    border-radius:8px;
+    backdrop-filter:blur(4px);
+}
+
+.car-body{
+    padding:20px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.car-name{
+    font-size:20px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.car-price{
+    color:var(--accent2);
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:16px;
+}
+
+.detail-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    color:white;
+    font-weight:600;
+    font-size:14px;
+    cursor:pointer;
+    transition:.25s;
+    margin-top:auto;
+}
+.detail-btn:hover{ opacity:.88; transform:translateY(-1px); }
+
+/* DETAILS EXPAND */
+.details{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .45s ease, padding .3s ease;
+    padding:0 20px;
+}
+.details.open{
+    max-height:400px;
+    padding:0 20px 20px;
+}
+
+.spec{
+    background:rgba(148,163,184,0.1);
+    border-radius:12px;
+    padding:11px 14px;
+    margin-bottom:10px;
+}
+.spec strong{ display:block; margin-bottom:3px; font-size:13px; color:var(--text); }
+.spec span{ color:var(--muted); font-size:13px; }
+
+/* ===== ABOUT ===== */
+.about-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:center;
+}
+@media(max-width:768px){ .about-grid{ grid-template-columns:1fr; } }
+
+.about-text{ line-height:1.9; color:var(--muted); font-size:16px; }
+.about-text p{ margin-bottom:16px; }
+
+.about-features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+}
+.about-feat{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:20px;
+    text-align:center;
+    box-shadow:var(--shadow);
+}
+.about-feat .icon{ font-size:28px; margin-bottom:8px; }
+.about-feat h4{ font-size:15px; font-weight:700; margin-bottom:4px; }
+.about-feat p{ font-size:13px; color:var(--muted); }
+
+/* ===== CONTACT ===== */
+.contact-box{
+    background:linear-gradient(135deg,#0ea5e9,#0284c7);
+    border-radius:28px;
+    padding:60px 40px;
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+.contact-box::before{
+    content:'';
+    position:absolute;
+    width:300px; height:300px;
+    background:rgba(255,255,255,0.06);
+    border-radius:50%;
+    top:-80px; right:-80px;
+}
+.contact-box h2{ font-size:34px; font-weight:800; margin-bottom:10px; }
+.contact-box p{ opacity:.85; margin-bottom:30px; font-size:16px; }
+
+.phone-link{
+    display:inline-block;
+    color:white;
+    font-size:36px;
+    font-weight:800;
+    text-decoration:none;
+    background:rgba(255,255,255,0.15);
+    padding:16px 36px;
+    border-radius:18px;
+    backdrop-filter:blur(4px);
+    margin-bottom:28px;
+    transition:.2s;
+}
+.phone-link:hover{ background:rgba(255,255,255,0.25); transform:translateY(-2px); }
+
+.socials{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; }
+.socials a{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.15);
+    padding:10px 22px;
+    border-radius:12px;
+    font-weight:600;
+    font-size:14px;
+    transition:.2s;
+}
+.socials a:hover{ background:rgba(255,255,255,0.28); transform:translateY(-2px); }
+
+/* ===== FOOTER ===== */
+footer{
+    text-align:center;
+    padding:30px 20px;
+    color:var(--muted);
+    font-size:14px;
+    border-top:1px solid var(--border);
+}
+
+/* ===== MOBILE NAV HIDE ===== */
+@media(max-width:640px){
+    .nav-links{ display:none; }
+    .hero{ padding-top:110px; }
+    .stats-bar{ gap:28px; }
+    .contact-box{ padding:40px 24px; }
+    .phone-link{ font-size:26px; padding:14px 24px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <a href="#" class="logo">
+        <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="logo">
+        <span>Ismoil Avto</span>
+    </a>
+    <div class="nav-links">
+        <a href="#katalog">Katalog</a>
+        <a href="#biz">Biz haqimizda</a>
+        <a href="#aloqa">Aloqa</a>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Rejim</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="badge">✨ Premium Avtosalon</div>
+    <h1>Orzuingizdagi <span>Avtomobil</span></h1>
+    <p>Premium avtomobillar, zamonaviy dizayn va professional xizmat. Har bir mashina tekshirilgan va kafolatlangan.</p>
+    <div class="hero-buttons">
+        <a href="#katalog" class="btn btn-primary">Katalogni ko'rish</a>
+        <a href="tel:+998915381121" class="btn btn-outline">📞 Qo'ng'iroq qilish</a>
+    </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+    <div class="stat-item">
+        <div class="num">{{ cars|length }}+</div>
+        <div class="lbl">Mavjud avtomobil</div>
+    </div>
+    <div class="stat-item">
+        <div class="num">100%</div>
+        <div class="lbl">Kafolat</div>
+    </div>
+    <div class="stat-item">
+        <div class="num">5+</div>
+        <div class="lbl">Yillik tajriba</div>
+    </div>
+    <div class="stat-item">
+        <div class="num">500+</div>
+        <div class="lbl">Mamnun mijoz</div>
+    </div>
+</div>
+
+<!-- KATALOG -->
+<section class="section" id="katalog">
+    <h2 class="section-title">Mashinalar katalogi</h2>
+    <p class="section-sub">Premium va zamonaviy avtomobillar to'plami.</p>
+
+    <div class="cars-grid">
+        {% for car in cars %}
+        <div class="car-card">
+            <div class="car-img-wrap">
+                <img class="car-card-img" src="{{ car.image }}" alt="{{ car.model }}">
+                {% if car.sotildi == 'Ha' %}
+                <span class="sold-badge">Sotilgan</span>
+                {% endif %}
+            </div>
+            <div class="car-body">
+                <div class="car-name">{{ car.model }}</div>
+                <div class="car-price">{{ car.narxi }}$</div>
+                <button class="detail-btn" onclick="toggleDetails(this)">Batafsil ▾</button>
+            </div>
+            <div class="details">
+                <div class="spec">
+                    <strong>Yoqilg'i turi</strong>
+                    <span>Benzin</span>
+                </div>
+                <div class="spec">
+                    <strong>Yoqilg'i sarfi</strong>
+                    <span>7.2L / 100km</span>
+                </div>
+                <div class="spec">
+                    <strong>Ot kuchi</strong>
+                    <span>245 HP</span>
+                </div>
+                <div class="spec">
+                    <strong>Ishlab chiqarilgan yili</strong>
+                    <span>2024</span>
+                </div>
+                <div class="spec">
+                    <strong>Qulayliklari</strong>
+                    <span>Klimat kontrol, sensor ekran, kamera, premium salon</span>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- BIZ HAQIMIZDA -->
+<section class="section" id="biz">
+    <div class="about-grid">
+        <div>
+            <h2 class="section-title">Biz haqimizda</h2>
+            <div class="about-text">
+                <p>Ismoil Avto — premium avtomobillar savdosi bilan shug'ullanuvchi zamonaviy avtosalon. Biz mijozlarga sifatli, ishonchli va qulay avtomobillarni taqdim etamiz.</p>
+                <p>Har bir avtomobil texnik holati tekshirilgan va zamonaviy qulayliklarga ega. Bizning asosiy maqsadimiz — mijozlarga nafaqat avtomobil, balki ishonch va qulay xizmat ko'rsatishdir.</p>
+                <p>Ismoil Avto orqali siz premium sedanlar, oilaviy va sport uslubidagi modellarni topishingiz mumkin.</p>
+            </div>
+        </div>
+        <div class="about-features">
+            <div class="about-feat">
+                <div class="icon">🛡️</div>
+                <h4>Ishonchli</h4>
+                <p>100% kafolat beriladi</p>
+            </div>
+            <div class="about-feat">
+                <div class="icon">✅</div>
+                <h4>Tekshirilgan</h4>
+                <p>Har bir mashina ko'zdan kechirilgan</p>
+            </div>
+            <div class="about-feat">
+                <div class="icon">💰</div>
+                <h4>Qulay narx</h4>
+                <p>Bozordagi eng yaxshi narxlar</p>
+            </div>
+            <div class="about-feat">
+                <div class="icon">⚡</div>
+                <h4>Tez xizmat</h4>
+                <p>Tez va professional yondashuv</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ALOQA -->
+<section class="section">
+    <div class="contact-box" id="aloqa">
+        <h2>Bog'lanish</h2>
+        <p>Telefon yoki ijtimoiy tarmoqlar orqali yozing. Har doim yordam berishga tayyormiz!</p>
+        <a href="tel:+998915381121" class="phone-link">+998 91 538 11 21</a>
+        <div class="socials">
+            <a href="https://t.me/Ismoil1005">✈️ Telegram</a>
+            <a href="https://instagram.com/ismoil_1005_">📸 Instagram</a>
+            <a href="https://youtube.com/@Oripov_Ismoil">▶️ YouTube</a>
+        </div>
+    </div>
+</section>
+
+<footer>© 2026 Ismoil Avto — Barcha huquqlar himoyalangan</footer>
+
+<script>
+function toggleTheme(){
+    document.body.classList.toggle("dark")
+}
+
+function toggleDetails(btn){
+    const details = btn.closest(".car-card").querySelector(".details")
+    const isOpen = details.classList.toggle("open")
+    btn.textContent = isOpen ? "Yopish ▴" : "Batafsil ▾"
+}
+</script>
+
+</body>
+</html>

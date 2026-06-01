@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Ismoil Avto</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            font-family: 'DM Sans', system-ui, sans-serif;
+            background: linear-gradient(160deg, #0c1222, #1e293b 40%, #0f172a);
+            color: #f1f5f9;
+        }
+        .box {
+            width: 100%;
+            max-width: 400px;
+            background: rgba(30, 41, 59, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+        h1 { margin: 0 0 0.35rem; font-size: 1.35rem; }
+        p.lead { margin: 0 0 1.5rem; color: #94a3b8; font-size: 0.9rem; }
+        label { display: block; font-size: 0.75rem; color: #94a3b8; margin-bottom: 0.35rem; font-weight: 600; }
+        input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 10px;
+            background: #0f172a;
+            color: #f8fafc;
+            font-size: 1rem;
+        }
+        input:focus { outline: none; border-color: #10b981; }
+        button {
+            width: 100%;
+            padding: 0.85rem;
+            border: 0;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 0.25rem;
+            transition: filter 0.2s;
+        }
+        button:hover { filter: brightness(1.1); }
+        .error {
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fecaca;
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+        }
+        .home-link {
+            display: block;
+            margin-top: 1.25rem;
+            text-align: center;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+        .home-link:hover { color: #10b981; }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>Admin kirish</h1>
+        <p class="lead">Katalogni boshqarish uchun login va parolni kiriting.</p>
+        <form method="POST" action="{{ url_for('admin_login') }}">
+            <label for="username">Login</label>
+            <input id="username" type="text" name="username" autocomplete="username" required placeholder="admin">
+
+            <label for="password">Parol</label>
+            <input id="password" type="password" name="password" autocomplete="current-password" required>
+
+            {% if error %}
+            <div class="error">{{ error }}</div>
+            {% endif %}
+
+            <button type="submit">Kirish</button>
+        </form>
+        <a class="home-link" href="{{ url_for('home') }}">← Asosiy sahifaga</a>
+    </div>
+</body>
+</html>
